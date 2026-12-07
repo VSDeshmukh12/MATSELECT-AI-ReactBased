@@ -1,4 +1,5 @@
-﻿import sys
+﻿
+import sys
 import json
 from pathlib import Path
 
@@ -44,11 +45,15 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# CORS configuration: local development + deployed Vercel frontend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173", "http://127.0.0.1:5173",
-        "http://localhost:4173", "http://127.0.0.1:4173",  # `npm run preview`
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:4173",
+        "http://127.0.0.1:4173",
+        "https://matselect-ai-react-based.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -178,13 +183,19 @@ def predict(data: PredictionInput):
 # ---------------------------------------------------------------------------
 # Decision modules: Recommendation, Comparison, Explainable AI,
 # AHP-TOPSIS Optimization and Reports.
-# They reuse the models, scaler, encoders, metrics and dataset loaded above and
-# delegate all computation to the existing modules in src/ (see api/services.py).
 # ---------------------------------------------------------------------------
 from api import services as _services  # noqa: E402
 from api.routes import register as _register_routes  # noqa: E402
 
 CONTEXT = _services.build_context(
-    ROOT, MODELS, SCALER, ENCODERS, METRICS, BEST_MODELS, FEATURE_COLS, TARGET_COLS
+    ROOT,
+    MODELS,
+    SCALER,
+    ENCODERS,
+    METRICS,
+    BEST_MODELS,
+    FEATURE_COLS,
+    TARGET_COLS,
 )
+
 _register_routes(app, CONTEXT, PredictionInput)
