@@ -1,0 +1,13 @@
+# Backend dependencies. scikit-learn MUST stay at 1.8.x: the saved models in models/
+# were pickled with 1.8.0 and fail to load (or misbehave) on other minor versions.
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2
+pandas>=2.2
+numpy>=1.26
+scikit-learn==1.8.0
+joblib>=1.3
+reportlab>=4.0
+matplotlib>=3.8        # only for src/make_plots.py
+httpx>=0.27            # only for tests (FastAPI TestClient)
+pytest>=8              # only for tests
